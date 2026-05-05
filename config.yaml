@@ -1,0 +1,54 @@
+# 隔空音乐控制器 - 配置文件 v2.0
+# 所有可调整的参数都集中在这里
+
+# ==================== 摄像头设置 ====================
+CAMERA:
+  index: 0                    # 摄像头索引，0=默认前置，1=外接摄像头
+  width: 640                 # 视频宽度
+  height: 480                # 视频高度
+  fps: 30                    # 帧率
+  mirror: true               # 是否镜像翻转（前置摄像头需要）
+
+# ==================== MediaPipe 设置 ====================
+MEDIAPIPE:
+  max_hands: 1               # 最大检测手数
+  min_detection_confidence: 0.6   # 最小检测置信度（降低以提高召回率）
+  min_tracking_confidence: 0.6    # 最小追踪置信度
+  model_complexity: 1        # 模型复杂度 0=Lite, 1=Full
+  smoothing_window: 3        # 平滑窗口大小（减小以提高响应速度）
+
+# ==================== 手势识别阈值 ====================
+GESTURE_THRESHOLDS:
+  pinch_distance: 60         # OK手势的捏合距离阈值（像素）
+  swipe_threshold: 80        # 滑动手势的最小距离阈值（像素）
+  velocity_threshold: 150    # 滑动手势的最小速度（像素/秒）
+  palm_direction_threshold: 0.2  # 手掌移动方向的阈值
+
+# ==================== 音乐控制设置 ====================
+MUSIC:
+  volume_step: 5             # 每次音量调节的步进值(%)
+  seek_step: 5              # 每次快进/快退的秒数
+  transition_delay: 0.5      # 手势切换的冷却时间(秒)
+  gesture_confirm_frames: 4  # 手势确认的连续帧数（增加提高稳定性）
+  auto_play: true           # 程序启动时自动播放
+
+# ==================== 界面设置 ====================
+UI:
+  window_width: 1280
+  window_height: 720
+  camera_display_height: 300  # 摄像头画面显示高度
+  font_scale: 0.7
+  status_update_interval: 100  # 状态更新间隔(ms)
+
+# ==================== 可视化设置 ====================
+VISUALIZATION:
+  show_skeleton: true        # 显示手部骨架
+  show_landmarks: true       # 显示关键点
+  skeleton_color: [0, 255, 0]  # 骨架颜色(BGR)
+  active_gesture_color: [0, 255, 255]  # 当前手势颜色
+  info_panel_alpha: 0.7      # 信息面板透明度
+
+# ==================== 测试音乐文件 ====================
+# 在 music/ 目录下放置你的 mp3 文件
+# 默认会播放目录下的所有音乐文件
+SUPPORTED_FORMATS: ['.mp3', '.wav', '.ogg', '.flac', '.m4a']

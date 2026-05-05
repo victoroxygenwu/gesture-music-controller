@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+venv/
+.venv/
+
+# Node.js
+node_modules/
+
+# 音乐文件（体积大，不适合放 git）
+music/*.mp3
+music/*.wav
+music/*.ogg
+music/*.flac
+music/*.m4a
+
+# MediaPipe 模型文件（体积大）
+mediapipe/models/*.task
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 生成报告相关（如果需要可以单独管理）
+gen_report.js
+package.json
+package-lock.json
